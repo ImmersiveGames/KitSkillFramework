@@ -1,6 +1,6 @@
 # Instruções para manutenção deste kit
 
-Este repositório **não é** o `com.immersive.framework`. Seu escopo é manter três skills de coordenação e documentação; não contém Runtime Unity nem autoridades funcionais do produto.
+Este repositório **não é** o `com.immersive.framework`. Seu escopo é manter quatro skills de coordenação e documentação; não contém Runtime Unity nem autoridades funcionais do produto.
 
 - Não introduzir nova skill sem demonstrar lacuna real frente às skills existentes (`immersive-ecosystem`, Framework globais, QAFramework).
 - Verificar o `SKILL.md` efetivamente instalado antes de propor fusão ou eliminação de habilidades globais.
@@ -9,4 +9,4 @@ Este repositório **não é** o `com.immersive.framework`. Seu escopo é manter 
 - Preferir atualizações pequenas, contratos claros, YAGNI e testes com evidência.
 - Não copiar o `AGENTS.md` deste kit para o package Unity.
 
-Mantenha a fonte das três skills em skills/. Distribua por links simbólicos conforme o README.
+Mantenha a fonte das quatro skills em skills/. Distribua por links simbólicos conforme o README.

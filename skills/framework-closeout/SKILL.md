@@ -21,6 +21,8 @@ Após um incremento de implementação, correção ou preparação de release. A
 
 ## Veredictos separados
 
+Use o [contrato de entrega](references/delivery-evidence.md) para registrar escopo, provas e pendências do corte.
+
 Relatar sempre quatro dimensões independentes:
 
 | Dimensão | Critério |

@@ -11,6 +11,8 @@ Quando o usuário quer saber qual melhoria fazer agora, identificar pendências,
 
 **Esta skill é read-only.** Não escreve ADR, tracker, plano, card, issue, branch nem código.
 
+Para investigar em profundidade um problema de desenho, use os achados de `framework-architecture-review` quando disponíveis. Esta skill prioriza candidatos e identifica o primeiro passo.
+
 ## Preflight obrigatório
 
 1. Identificar o repositório proprietário e branch/commit observados. Não presumir que o workspace atual é o owner.

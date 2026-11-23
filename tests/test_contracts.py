@@ -21,6 +21,6 @@ class WorkflowContractTests(unittest.TestCase):
         self.assertIn("sem gravar ADR", evolve)
 
     def test_manual_evidence_and_required_provenance(self):
-        contract = (ROOT / "docs/CONTRATO-DE-ENTREGA.md").read_text(encoding="utf-8")
+        contract = (ROOT / "skills/framework-closeout/references/delivery-evidence.md").read_text(encoding="utf-8")
         self.assertIn("Preserve evidência manual sem SHA como manual", contract)
         self.assertIn("mantenha o gate pendente enquanto faltar a prova requerida", contract)

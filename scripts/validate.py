@@ -9,6 +9,7 @@ SKILLS = (
     "framework-next-cut",
     "framework-evolve",
     "framework-closeout",
+    "framework-architecture-review",
 )
 
 
@@ -31,11 +32,11 @@ def validate(root: Path = ROOT) -> list[str]:
             errors.append(f"description missing: {name}")
         if len(data.splitlines()) < 15:
             errors.append(f"skill unexpectedly short: {name}")
-    for p in ("README.md", "AGENTS.md", "docs/AUDITORIA-INICIAL.md", "docs/MAPA-DE-CAPACIDADES.md", "docs/CONTRATO-DE-ENTREGA.md", "docs/PLANO-DE-ADOCAO.md"):
+    for p in ("README.md", "AGENTS.md", "docs/ADR-001-KIT-INDEPENDENTE.md", "skills/framework-closeout/references/delivery-evidence.md"):
         if not (root / p).is_file():
             errors.append(f"missing document: {p}")
-    documents = [root / "README.md", root / "AGENTS.md", *sorted((root / "docs").glob("*.md"))]
-    documents.extend(root / "skills" / name / "SKILL.md" for name in SKILLS)
+    documents = [root / "README.md", root / "AGENTS.md", *sorted((root / "docs").rglob("*.md"))]
+    documents.extend(sorted((root / "skills").rglob("*.md")))
     for document in documents:
         if not document.is_file():
             continue

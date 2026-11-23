@@ -37,7 +37,7 @@ class InstallationTests(unittest.TestCase):
             self.assertTrue(link.is_symlink())
             self.assertEqual(link.resolve(), self.source / name)
 
-    def test_third_destination_collision_is_read_only(self):
+    def test_last_destination_collision_is_read_only(self):
         self.root.mkdir()
         collision = self.root / install.NAMES[-1]
         collision.mkdir()
@@ -52,16 +52,17 @@ class InstallationTests(unittest.TestCase):
     def test_native_rollback_preserves_existing_correct_link(self):
         self.require_native_symlinks()
         self.root.mkdir()
-        first, second, third = install.NAMES
+        first, *remaining = install.NAMES
+        last = remaining[-1]
         (self.root / first).symlink_to(self.source / first, target_is_directory=True)
         real_symlink = os.symlink
 
-        def fail_on_third(src, dst, **kwargs):
-            if dst.name == third:
+        def fail_on_last(src, dst, **kwargs):
+            if dst.name == last:
                 raise OSError("injected failure")
             real_symlink(src, dst, **kwargs)
 
-        with patch.object(install.os, "symlink", side_effect=fail_on_third):
+        with patch.object(install.os, "symlink", side_effect=fail_on_last):
             with self.assertRaises(OSError):
                 install.configure(self.source, self.root)
         self.assertEqual(list(self.root.iterdir()), [self.root / first])
@@ -78,7 +79,8 @@ class InstallationTests(unittest.TestCase):
 
 
     def test_batch_and_rollback_with_simulated_link_api(self):
-        first, second, third = install.NAMES
+        first, *remaining = install.NAMES
+        last = remaining[-1]
         links = {self.root / first: self.source / first}
         real_resolve = Path.resolve
 
@@ -86,8 +88,8 @@ class InstallationTests(unittest.TestCase):
             self.assertTrue(target_is_directory)
             links[link] = target
 
-        def fail_on_third(target, link, **kwargs):
-            if link.name == third:
+        def fail_on_last(target, link, **kwargs):
+            if link.name == last:
                 raise OSError("injected failure")
             create(target, link, **kwargs)
 
@@ -98,12 +100,12 @@ class InstallationTests(unittest.TestCase):
             patch.object(Path, "is_symlink", lambda path: path in links),
             patch.object(Path, "resolve", resolve),
             patch.object(Path, "unlink", lambda path: links.pop(path)),
-            patch.object(install.os, "symlink", side_effect=fail_on_third) as symlink,
+            patch.object(install.os, "symlink", side_effect=fail_on_last) as symlink,
         ):
             with self.assertRaisesRegex(OSError, "injected failure"):
                 install.configure(self.source, self.root)
             self.assertEqual(links, {self.root / first: self.source / first})
             symlink.side_effect = create
-            self.assertEqual(install.configure(self.source, self.root), (second, third))
+            self.assertEqual(install.configure(self.source, self.root), tuple(remaining))
             self.assertEqual(install.configure(self.source, self.root), ())
-            self.assertEqual(symlink.call_count, 4)
+            self.assertEqual(symlink.call_count, 2 * len(remaining))
