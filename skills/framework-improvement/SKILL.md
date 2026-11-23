@@ -21,6 +21,6 @@ Em pedido somente leitura, entregue o plano e o gate, sem editar arquivos ou exe
 
 ## 3. Implementar, testar e fechar um corte
 
-Use [framework-evolve](../framework-evolve/SKILL.md) para implementar a menor mudança coerente e executar os testes aplicáveis. Acompanhe a execução e trate falhas recuperáveis dentro do escopo. Para Unity, siga a referência da skill e use uma única versão compatível por padrão. Preserve logs, resultados e limites da execução.
+Use [framework-evolve](../framework-evolve/SKILL.md) para criar a branch do corte antes da primeira alteração, implementar a menor mudança coerente e executar os testes aplicáveis. Acompanhe a execução e trate falhas recuperáveis dentro do escopo. Para Unity, siga a referência da skill e use uma única versão compatível por padrão. Preserve logs, resultados e limites da execução.
 
-Use [framework-closeout](../framework-closeout/SKILL.md) para revisar o diff, confrontar a arquitetura entregue com o problema original e conferir o critério de aceitação. Separe implementação, testes, integração e validação. Informe o veredito e a próxima ação do plano. Termine após o primeiro corte, mesmo quando houver outras ações planejadas. Commit, push e release exigem autorização aplicável.
+Use [framework-closeout](../framework-closeout/SKILL.md) para revisar o diff, confrontar a arquitetura entregue com o problema original e conferir o critério de aceitação. Separe implementação, testes, integração e validação. Informe o veredito e a próxima ação do plano. Termine após o primeiro corte, mesmo quando houver outras ações planejadas. Só integre na branch principal após os testes exigidos passarem na revisão a integrar e com autorização aplicável. Commit, push e release também exigem autorização aplicável.

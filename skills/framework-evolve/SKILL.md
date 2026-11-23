@@ -45,6 +45,18 @@ O aceite da decisão não amplia o escopo de escrita autorizado.
 
 ## 4. Implementar apenas escopo autorizado
 
+Antes da primeira alteração, crie uma branch própria para o corte a partir da
+revisão de base confirmada no checkout proprietário. Se estiver retomando o
+mesmo corte, reutilize a branch dele após confirmar o estado. Preserve
+alterações alheias. Se o estado atual impedir o isolamento, reporte o bloqueio.
+
+Mantenha a implementação e os testes na branch do corte. A branch principal
+(`master` ou `main`, conforme o repositório) só recebe a integração do corte
+depois que todos os testes exigidos passarem sobre a revisão a integrar e
+houver autorização para integrar. Teste falho, bloqueado ou pendente mantém o
+corte na branch própria. Se a integração mudar o conteúdo verificado, repita
+as verificações afetadas antes de atualizar a principal.
+
 Preferir tipos C# comuns para lógica independente de Unity; `MonoBehaviour` somente quando realmente necessário. Composição sobre herança, baixo acoplamento, responsabilidades claras e APIs concretas. No núcleo, proíba singleton implícito, service locator e descoberta global. Evite `FindObjectOfType`, convenções ocultas de hierarquia e novos Managers/Factories/Buses desnecessários.
 
 Alterar o menor conjunto de arquivos coerente com o boundary. Não adicionar tooling de Editor, menu, componente ou contrato público apenas para facilitar QA. Se uma falha estiver no consumidor, editar consumidor na tarefa correspondente; não colocar compatibilidade artificial no Framework.
