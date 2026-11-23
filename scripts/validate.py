@@ -10,6 +10,7 @@ SKILLS = (
     "framework-evolve",
     "framework-closeout",
     "framework-architecture-review",
+    "framework-improvement",
 )
 
 

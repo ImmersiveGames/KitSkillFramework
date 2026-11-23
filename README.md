@@ -6,12 +6,13 @@ Kit de trabalho do Immersive Framework para Codex. A versão inicial registrada 
 
 | Quero… | Skill | Escrita |
 |---|---|---|
+| Conduzir auditoria, plano e um corte até fechamento | [`$framework-improvement`](skills/framework-improvement/SKILL.md) | Somente no corte autorizado |
 | Entender se o desenho do runtime tem problemas | [`$framework-architecture-review`](skills/framework-architecture-review/SKILL.md) | Somente leitura |
 | Escolher a próxima melhoria | [`$framework-next-cut`](skills/framework-next-cut/SKILL.md) | Somente leitura |
 | Executar um corte já autorizado | [`$framework-evolve`](skills/framework-evolve/SKILL.md) | Apenas no checkout proprietário e no escopo autorizado |
 | Avaliar se uma entrega pode ser encerrada | [`$framework-closeout`](skills/framework-closeout/SKILL.md) | Somente leitura por padrão |
 
-Se o objetivo é **melhorar a arquitetura**, comece pela auditoria estrutural. Ela parte do código e examina SOLID, coesão, modularidade, dependências, ownership e lifetime. ADRs dão contexto quando relevantes. O parecer pode demonstrar um problema mesmo sem ADR aplicável e pode questionar uma decisão existente.
+Para condução de ponta a ponta, comece com **`$framework-improvement`**. Ele coordena auditoria, plano, verificação, implementação autorizada, testes e fechamento de um corte. Para uma auditoria avulsa, use a entrada estrutural. Ela parte do código e examina SOLID, coesão, modularidade, dependências, ownership e lifetime. ADRs dão contexto quando relevantes. O parecer pode demonstrar um problema mesmo sem ADR aplicável e pode questionar uma decisão existente.
 
 Use a priorização quando houver alternativas a comparar. Um corte já escolhido pode ir diretamente para implementação após autorização. A implementação executa os testes aplicáveis em uma versão do Unity por padrão, conforme a [referência de testes](skills/framework-evolve/references/unity-test-cli.md). O fechamento consulta o [contrato de entrega](skills/framework-closeout/references/delivery-evidence.md) e, quando houver API de consumidor afetada, a [referência de maturidade](skills/framework-closeout/references/contract-maturity.md). Use as skills do QAFramework para certificação especializada quando ela estiver no escopo.
 
@@ -29,6 +30,10 @@ python -B scripts/install.py --root "$HOME/.agents/skills"
 O primeiro comando verifica destinos sem gravar. O segundo preserva links corretos e recusa colisões. Se o Windows retornar `WinError 1314`, use um PowerShell elevado. Após instalar, confirme os nomes no seletor de skills do Codex. Abra nova sessão se a lista não atualizar.
 
 ## Exemplo de primeiro uso
+
+> `$framework-improvement` Audite a estrutura do runtime de Controlled Stop. Liste um plano de ação priorizado e detalhe como verificar o primeiro corte. Nesta sessão, encerre após o plano, somente leitura.
+
+Para investigar o desenho sem priorizar um plano mais amplo:
 
 > `$framework-architecture-review` Audite a arquitetura do runtime de Controlled Stop, do pedido de shutdown ao retry. Procure problemas concretos de coesão, modularidade, dependências e ownership. Cite código e impacto, recomende um corte mínimo se houver um problema demonstrado e encerre em modo somente leitura.
 

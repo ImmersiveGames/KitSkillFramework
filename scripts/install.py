@@ -3,7 +3,7 @@ import argparse
 import os
 from pathlib import Path
 
-NAMES = ("framework-next-cut", "framework-evolve", "framework-closeout", "framework-architecture-review")
+NAMES = ("framework-next-cut", "framework-evolve", "framework-closeout", "framework-architecture-review", "framework-improvement")
 
 
 def configure(source, root, *, check=False):
