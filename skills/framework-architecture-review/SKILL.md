@@ -15,6 +15,8 @@ Use para investigar a estrutura do runtime, encontrar riscos de manutenção e p
 
 ## Examinar a estrutura
 
+Quando a auditoria tocar Inspector, Editor, authoring ou fronteiras entre packages, use a [referência de auditoria de authoring](references/authoring-review.md).
+
 1. Trace o fluxo entre módulos e assemblies, da entrada até efeitos externos, erros e liberações. Inspecione referências de asmdef, chamadas entre camadas e compartilhamento de estado.
 2. Avalie **coesão e responsabilidade**. Procure componentes com motivos independentes para mudar, regras duplicadas em módulos e detalhes de Unity que vazam para o domínio. Identifique quais mudanças concretas se propagam por partes que deveriam evoluir separadamente.
 3. Avalie **acoplamento e modularidade**. Procure ciclos, dependências invertidas, acesso global implícito, contratos que expõem detalhes internos e interfaces que obrigam callers a depender de operações que não usam. Confira se implementações e adapters preservam as garantias esperadas pelos callers. Use SOLID como lente para investigar consequências, sem exigir abstrações, interfaces ou separações por convenção.

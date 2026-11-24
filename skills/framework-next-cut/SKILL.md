@@ -16,10 +16,10 @@ Para investigar em profundidade um problema de desenho, use os achados de `frame
 ## Preflight obrigatório
 
 1. Identificar o repositório proprietário e branch/commit observados. Não presumir que o workspace atual é o owner.
-2. Aplicar `immersive-ecosystem` quando instalado, para resolver package, dependências e limites entre repositories. Se indisponível, fazer inspeção factual dos manifests e declarar que a skill não foi aplicada.
+2. Aplicar o [roteamento e a resolução de packages](../framework-improvement/references/owner-package-resolution.md) quando o corte envolver outro checkout ou depender de um package resolvido por um projeto Unity.
 3. Ler `Documentation~/Architecture/README.md`, `Documentation~/Architecture/Tracking/IF-TRACK-Framework.md`, os ADRs relevantes, `Documentation~/API/Public-API.md`, `package.json`, `CHANGELOG.md` e os testes/trechos de código pertinentes. Não ler indiscriminadamente todos os ADRs; selecionar pelo domínio.
 4. Separar explicitamente a **última evidência** (SHA, execução e origem) do último texto de status. Confirmar fatos conflitantes no código antes de tirar conclusões.
-5. Verificar se as skills `immersive-framework-package-general`, `immersive-framework-architecture-audit` e `immersive-framework-core-architecture` estão disponíveis. Se a tarefa exigir seus contratos e eles estiverem disponíveis, reutilizá-los, sem inventar sua execução automática.
+5. Use os achados da auditoria estrutural do kit e consulte orientações especializadas do domínio quando disponíveis e relevantes.
 
 ## Análise
 

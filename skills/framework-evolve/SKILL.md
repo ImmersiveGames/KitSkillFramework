@@ -18,7 +18,7 @@ Isso inclui ADR, código, tracker, plano, branch e alterações de configuraçã
 - Resolver o owner e baseline do repositório. Inspecionar status Git/branch/HEAD e preservar alterações existentes; não sobrescrever trabalho não relacionado.
 - Inspecionar pacote Unity `package.json`, dependências técnicas, asmdefs, contratos afetados, testes e consumidores relevantes.
 - Consultar o SDK/documentação da **versão Unity efetiva**; não tomar o pin 6.3 LTS do Codex-Game-Studios como fonte para um package `6000.5.0f1`.
-- Reutilizar skills existentes `immersive-ecosystem` e `immersive-framework-package-general` quando disponíveis; para arquitetura, `immersive-framework-architecture-audit` e `immersive-framework-core-architecture` conforme escopo. A ausência deve ser relatada; não atribuir verificações a skills não executadas.
+- Aplicar o [roteamento e a resolução de packages](../framework-improvement/references/owner-package-resolution.md) quando houver mais de um checkout ou execução Unity. Consulte skills especializadas do domínio quando disponíveis e relevantes.
 - Ler `IF-GOV-001`, tracker, Public-API e ADR(s) owner antes de propor modificação relevante.
 
 ## 2. Classificar a mudança

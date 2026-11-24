@@ -5,7 +5,7 @@ description: "Coordena a melhoria estrutural do Immersive Framework: audita o c�
 
 # Coordenação de melhorias do Framework
 
-Conduza o fluxo no mesmo chat. Resolva o checkout proprietário, o escopo, a revisão e as alterações existentes antes de decidir o próximo passo. Use as skills abaixo como procedimentos do próprio agente. Passe para a próxima etapa quando o escopo e a evidência permitirem, preservando as decisões e provas já obtidas.
+Conduza o fluxo no mesmo chat. Resolva o checkout proprietário, o escopo, a revisão e as alterações existentes antes de decidir o próximo passo. Use a [referência de roteamento e resolução de packages](references/owner-package-resolution.md), inclusive quando o chat começar em outro repositório. Use as skills abaixo como procedimentos do próprio agente. Passe para a próxima etapa quando o escopo e a evidência permitirem, preservando as decisões e provas já obtidas.
 
 ## 1. Encontrar problemas e montar o plano
 
