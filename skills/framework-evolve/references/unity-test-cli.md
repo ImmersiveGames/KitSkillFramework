@@ -2,6 +2,10 @@
 
 Use esta referência quando a tarefa autorizar executar testes Unity. Dentro desse escopo, descubra o ambiente, execute e acompanhe a suíte focada sem pedir ao usuário para operar o Editor. Em diagnóstico somente leitura, consulte evidências existentes.
 
+## Limite de execução
+
+Gerar qualquer build exige uma ordem expressa do usuário para aquele build. A autorização para implementar, testar, validar ou fechar um corte não inclui builds, nem por CLI, script, pipeline ou teste que gere um Player. A compilação normal de scripts durante importação e testes executados dentro do Editor é permitida quando esses testes estiverem autorizados. Se uma prova exigir build, registre a etapa como pendente de autorização e prossiga com as verificações permitidas.
+
 ## Escolher projeto, Editor e suíte
 
 1. Resolva o repositório proprietário e escolha o projeto que fornece a prova: Package/NUnit, QAFramework para certificação runtime via contratos públicos, ou o consumidor para integração. Um checkout de package sem `ProjectSettings/ProjectVersion.txt` não é um projeto Unity.

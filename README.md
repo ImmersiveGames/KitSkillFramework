@@ -16,6 +16,8 @@ Para condução de ponta a ponta, comece com **`$framework-improvement`**. Ele c
 
 Use a priorização quando houver alternativas a comparar. Um corte já escolhido pode ir diretamente para implementação após autorização. Cada implementação começa em uma branch própria. A branch principal só recebe a integração autorizada depois que os testes exigidos passarem. A implementação executa os testes aplicáveis em uma versão do Unity por padrão, conforme a [referência de testes](skills/framework-evolve/references/unity-test-cli.md). O fechamento consulta o [contrato de entrega](skills/framework-closeout/references/delivery-evidence.md) e, quando houver API de consumidor afetada, a [referência de maturidade](skills/framework-closeout/references/contract-maturity.md). Use as skills do QAFramework para certificação especializada quando ela estiver no escopo.
 
+**Builds exigem ordem expressa do usuário.** A autorização de testes permite o Test Runner dentro do Editor, com a compilação normal de scripts. Uma prova que dependa de gerar build fica pendente até a ordem expressa.
+
 ## Instalar no Codex
 
 Os arquivos originais ficam em [skills/](skills/). O instalador cria links simbólicos na root de descoberta do usuário. O [ADR de distribuição](docs/ADR-001-KIT-INDEPENDENTE.md) registra a decisão proposta. [Documentação do Codex sobre descoberta](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills)

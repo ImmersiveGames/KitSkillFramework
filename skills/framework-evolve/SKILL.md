@@ -63,6 +63,8 @@ Alterar o menor conjunto de arquivos coerente com o boundary. Não adicionar too
 
 ## 5. Verificar sem exagerar o verdict
 
+Builds são proibidos sem ordem expressa do usuário, inclusive como etapa de teste. Use as verificações dentro do Editor conforme a referência abaixo.
+
 - Realizar as verificações disponíveis: compilação/import, testes e inspeção de chamadas públicas. Para testes Unity autorizados, siga a [referência de execução pela linha de comando](references/unity-test-cli.md) e acompanhe o resultado até o fim. Se a execução estiver bloqueada, registre a causa e a evidência disponível.
 - Certificação runtime adversarial pertence ao QAFramework, via contratos públicos e baseline restaurável; happy path pertence ao consumidor. Evidência de manual owner-report permanece distinta de execução ligada ao SHA.
 - Registrar regressões, cleanup, evidência e limitações. Não contar `implemented`, `tested`, `integrated` e `validated` como sinônimos.
