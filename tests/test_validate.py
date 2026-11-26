@@ -35,5 +35,21 @@ class AdoptionGuardrailTests(unittest.TestCase):
         self.assertIn("não corrigir automaticamente", prompt)
         self.assertIn("não assumir equivalência", prompt)
 
+class EcosystemIntegrationTests(unittest.TestCase):
+    def test_consumer_skill_is_part_of_kit_and_installer(self):
+        from install import NAMES
+        name = "immersive-ecosystem"
+        self.assertIn(name, NAMES)
+        self.assertIn(name, SKILLS)
+        root = ROOT / "skills" / name
+        skill = (root / "SKILL.md").read_text(encoding="utf-8")
+        self.assertIn("../framework-improvement/references/owner-package-resolution.md", skill)
+        self.assertIn("references/api-selection.md", skill)
+        self.assertIn("references/application-boot.md", skill)
+        self.assertIn("references/scene-provided-player.md", skill)
+        self.assertIn("references/logging.md", skill)
+        self.assertIn("skills/immersive-ecosystem/SKILL.md", (ROOT / "README.md").read_text(encoding="utf-8"))
+
+
 if __name__ == '__main__':
     unittest.main()

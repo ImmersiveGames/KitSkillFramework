@@ -11,6 +11,7 @@ SKILLS = (
     "framework-closeout",
     "framework-architecture-review",
     "framework-improvement",
+    "immersive-ecosystem",
 )
 
 

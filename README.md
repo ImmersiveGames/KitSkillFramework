@@ -6,11 +6,14 @@ Kit de trabalho do Immersive Framework para Codex. A versão inicial registrada 
 
 | Quero… | Skill | Escrita |
 |---|---|---|
+| Usar as APIs e o authoring do Framework em PEGA ou outro jogo | [$immersive-ecosystem](skills/immersive-ecosystem/SKILL.md) | Apenas no jogo proprietário e no escopo autorizado |
 | Conduzir auditoria, plano e um corte até fechamento | [`$framework-improvement`](skills/framework-improvement/SKILL.md) | Somente no corte autorizado |
 | Entender se o desenho do runtime tem problemas | [`$framework-architecture-review`](skills/framework-architecture-review/SKILL.md) | Somente leitura |
 | Escolher a próxima melhoria | [`$framework-next-cut`](skills/framework-next-cut/SKILL.md) | Somente leitura |
 | Executar um corte já autorizado | [`$framework-evolve`](skills/framework-evolve/SKILL.md) | Apenas no checkout proprietário e no escopo autorizado |
 | Avaliar se uma entrega pode ser encerrada | [`$framework-closeout`](skills/framework-closeout/SKILL.md) | Somente leitura por padrão |
+
+Para **usar** o Framework em um jogo, comece com **$immersive-ecosystem**. Ela orienta a escolha da API pública da versão resolvida pelo jogo, bootstrap, cenas, Player e logging. Para **evoluir** o Framework, use as entradas de evolução da tabela. As duas frentes compartilham o [roteamento e a resolução de packages](skills/framework-improvement/references/owner-package-resolution.md), sem trocar o pacote do jogo automaticamente.
 
 Para condução de ponta a ponta, comece com **`$framework-improvement`**. Ele coordena auditoria, plano, verificação, implementação autorizada, testes e fechamento de um corte. Para uma auditoria avulsa, use a entrada estrutural. Ela parte do código e examina SOLID, coesão, modularidade, dependências, ownership e lifetime. ADRs dão contexto quando relevantes. O parecer pode demonstrar um problema mesmo sem ADR aplicável e pode questionar uma decisão existente.
 
