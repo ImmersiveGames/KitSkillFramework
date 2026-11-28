@@ -3,7 +3,7 @@ import argparse
 import os
 from pathlib import Path
 
-NAMES = ("framework-next-cut", "framework-evolve", "framework-closeout", "framework-architecture-review", "framework-improvement", "immersive-ecosystem")
+NAMES = ("framework-next-cut", "framework-evolve", "framework-closeout", "framework-architecture-review", "framework-improvement", "immersive-ecosystem", "immersive-framework-install", "immersive-framework-player")
 
 
 def configure(source, root, *, check=False):

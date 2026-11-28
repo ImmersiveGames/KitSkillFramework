@@ -12,6 +12,8 @@ SKILLS = (
     "framework-architecture-review",
     "framework-improvement",
     "immersive-ecosystem",
+    "immersive-framework-install",
+    "immersive-framework-player",
 )
 
 

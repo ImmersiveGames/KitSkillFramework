@@ -1,11 +1,13 @@
 # Framework Evolution Kit
 
-Kit de trabalho do Immersive Framework para Codex. A versão inicial registrada é `0.1.2`. A revisão arquitetural foi acrescentada depois desse commit.
+Kit de trabalho do Immersive Framework para Codex. Versão atual: `0.2.0`. A versão inclui as skills de instalação, diagnóstico e composição mínima de Player.
 
 ## Escolha a entrada pelo objetivo
 
 | Quero… | Skill | Escrita |
 |---|---|---|
+| Diagnosticar a instalação do Framework ou instalar via OpenUPM até o primeiro boot | [$immersive-framework-install](skills/immersive-framework-install/SKILL.md) | Projeto Unity consumidor |
+| Criar um Player local mínimo | [$immersive-framework-player](skills/immersive-framework-player/SKILL.md) | Projeto Unity consumidor |
 | Usar as APIs e o authoring do Framework em PEGA ou outro jogo | [$immersive-ecosystem](skills/immersive-ecosystem/SKILL.md) | Apenas no jogo proprietário e no escopo autorizado |
 | Conduzir auditoria, plano e um corte até fechamento | [`$framework-improvement`](skills/framework-improvement/SKILL.md) | Somente no corte autorizado |
 | Entender se o desenho do runtime tem problemas | [`$framework-architecture-review`](skills/framework-architecture-review/SKILL.md) | Somente leitura |
